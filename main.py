@@ -4,12 +4,6 @@ import pandas as pd
 
 # ---------------------------- UI SETUP ------------------------------- #
 main = MainScreen()
-
-# ---------------------------- CARD FUNCTIONALITY ------------------------------- #
-card = Card(main=main, canvas=main.canvas)
-card.pick()
-
-main.right_button.config(command=card.correct)
-main.wrong_button.config(command=card.wrong)
+main.bind("<Configure>", main.move_child_with_parent)
 
 main.mainloop()
