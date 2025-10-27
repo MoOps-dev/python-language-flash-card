@@ -11,7 +11,12 @@ LANG = {
         "repeated" : "إستخدمت هذه الكلمة",
         "times" : "مرة",
         "en_source" : "الإنجليزية",
-        "ar_source" : "العربية"
+        "ar_source" : "العربية",
+        "fl_select" : "إختر لغتك الأم",
+        "sl_select" : "إختر لغة التمرين",
+        "start" : "إبدأ",
+        "invalid_selection" : "إختيار غير صحيح",
+        "invalid_message" : "لا يمكن أن تتطابق اللغة الأم مع لغة التمرين.",
     },
 
     "en_source": {
@@ -25,6 +30,11 @@ LANG = {
         "repeated" : "This word was used",
         "times" : "time(s)",
         "en_source" : "English",
-        "ar_source" : "Arabic"
+        "ar_source" : "العربية",
+        "fl_select" : "Select your first language",
+        "sl_select" : "Select practice language",
+        "start" : "Start",
+        "invalid_selection" : "Invalid Selection",
+        "invalid_message" : "First language and practice language cannot be the same.",
     }
 }

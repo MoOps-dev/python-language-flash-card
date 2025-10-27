@@ -1,6 +1,4 @@
-from card_class import Card
 from ui_class import MainScreen
-import pandas as pd
 
 # ---------------------------- UI SETUP ------------------------------- #
 main = MainScreen()

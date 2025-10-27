@@ -19,56 +19,57 @@ class MainScreen(Tk):
         y = (screen_height - self.winfo_reqheight()) // 2
 
         self.resizable(False, False)
-        self.geometry(f"560x200+{x - 200}+{y - 100}")
-
-        ml_label = Label(text="1- Select your first language:", anchor="center", background=BACKGROUND_COLOR, highlightthickness=0, font=("Arial", 12, "bold"))
-        ml_label.grid(row=0, column=0, columnspan=2)
+        self.geometry(f"570x200+{x - 200}+{y - 100}")
 
         self.fl_option = StringVar()
+        self.fl_option.set("en_source")
 
-        radio_ar = Radiobutton(self, text="Arabic", variable=self.fl_option, value="ar_source", command=self.on_radio_select, background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
-        radio_en = Radiobutton(self, text="English", variable=self.fl_option, value="en_source", command=self.on_radio_select, background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
+        self.fl_label = Label(text=f"{LANG[self.fl_option.get()]['fl_select']}", anchor="center", background=BACKGROUND_COLOR, highlightthickness=0, font=("Arial", 12, "bold"))
+        self.fl_label.grid(row=0, column=1, columnspan=3)
 
-        radio_ar.grid(row=1, column=1)
-        radio_en.grid(row=1, column=0)
+        self.radio_ar = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['ar_source']}", variable=self.fl_option, value="ar_source", command=self.on_radio_select, background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
+        self.radio_en = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['en_source']}", variable=self.fl_option, value="en_source", command=self.on_radio_select, background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
+
+        self.radio_ar.grid(row=1, column=3)
+        self.radio_en.grid(row=1, column=1)
 
         self.fl_option.set("en_source")  # Sets "Option A" as initially selected
 
-        pl_label = Label(text="2- Select practise language:", anchor="center", background=BACKGROUND_COLOR, highlightthickness=0, font=("Arial", 12, "bold"))
-        pl_label.grid(row=2, column=0, columnspan=2)
+        self.sl_label = Label(text=f"{LANG[self.fl_option.get()]['sl_select']}", anchor="center", background=BACKGROUND_COLOR, highlightthickness=0, font=("Arial", 12, "bold"))
+        self.sl_label.grid(row=2, column=1, columnspan=3)
 
         self.sl_option = StringVar()
 
-        radio_ar2 = Radiobutton(self, text="Arabic", variable=self.sl_option, value="ar", command=self.on_radio_select,
-                                background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
-        radio_en2 = Radiobutton(self, text="English", variable=self.sl_option, value="en", command=self.on_radio_select,
-                                background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
-        radio_fr = Radiobutton(self, text="French", variable=self.sl_option, value="fr", command=self.on_radio_select,
-                               background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
-        radio_de = Radiobutton(self, text="Deutsch", variable=self.sl_option, value="de", command=self.on_radio_select,
-                               background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
-        radio_tr = Radiobutton(self, text="Turkish", variable=self.sl_option, value="tr", command=self.on_radio_select,
-                               background=BACKGROUND_COLOR, font=("Arial", 12, "normal"))
+        self.radio_ar2 = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['ar']}", variable=self.sl_option, value="ar", command=self.on_radio_select,
+                                background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
+        self.radio_en2 = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['en']}", variable=self.sl_option, value="en", command=self.on_radio_select,
+                                background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
+        self.radio_fr = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['fr']}", variable=self.sl_option, value="fr", command=self.on_radio_select,
+                               background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
+        self.radio_de = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['de']}", variable=self.sl_option, value="de", command=self.on_radio_select,
+                               background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
+        self.radio_tr = Radiobutton(self, text=f"{LANG[self.fl_option.get()]['tr']}", variable=self.sl_option, value="tr", command=self.on_radio_select,
+                               background=BACKGROUND_COLOR, font=("Arial", 12, "normal"), padx=10)
 
-        radio_ar2.grid(row=3, column=0)
-        radio_en2.grid(row=3, column=1)
-        radio_fr.grid(row=3, column=2)
-        radio_de.grid(row=3, column=3)
-        radio_tr.grid(row=3, column=4)
+        self.radio_ar2.grid(row=3, column=4)
+        self.radio_en2.grid(row=3, column=1)
+        self.radio_fr.grid(row=3, column=2)
+        self.radio_de.grid(row=3, column=3)
+        self.radio_tr.grid(row=3, column=0)
 
         self.sl_option.set("ar")  # Sets "Option A" as initially selected
 
-        start_button = Button(self, text="Start", width=35, height=2, highlightthickness=0, anchor="center")
-        start_button.grid(row=5, column=1, columnspan=3, pady=15)
-        start_button.config(command=self.launch_button)
+        self.start_button = Button(self, text=f"{LANG[self.fl_option.get()]['start']}", width=35, height=2, highlightthickness=0, anchor="center")
+        self.start_button.grid(row=5, column=1, columnspan=3, pady=15)
+        self.start_button.config(command=self.launch_button)
 
     def launch_button(self):
         if self.fl_option.get() == "ar_source" and self.sl_option.get() == "ar":
-            messagebox.showerror(title="Invalid Selection", message="First language and practice language cannot be the same.")
+            messagebox.showerror(title=f"{LANG[self.fl_option.get()]['invalid_selection']}", message=f"{LANG[self.fl_option.get()]['invalid_message']}")
             return
 
         if self.fl_option.get() == "en_source" and self.sl_option.get() == "en":
-            messagebox.showerror(title="Invalid Selection", message="First language and practice language cannot be the same.")
+            messagebox.showerror(title=f"{LANG[self.fl_option.get()]['invalid_selection']}", message=f"{LANG[self.fl_option.get()]['invalid_message']}")
             return
 
         if not self.card_window:
@@ -81,7 +82,11 @@ class MainScreen(Tk):
 
             x = self.winfo_x()
             y = self.winfo_y()
-            self.card_window.geometry(f"500x450+{x + 570}+{y - 0}")
+            if self.fl_option.get() == "ar_source":
+                self.card_window.geometry(f"500x450+{x + 530}+{y - 0}")
+            else:
+                self.card_window.geometry(f"500x450+{x + 580}+{y - 0}")
+
 
             image_width = 400  # Desired new width
             image_height = 250  # Desired new height
@@ -135,7 +140,10 @@ class MainScreen(Tk):
         if self.card_window is not None:
             x = self.winfo_x()
             y = self.winfo_y()
-            self.card_window.geometry(f"+{x + 570}+{y + 0}")
+            if self.fl_option.get() == "ar_source":
+                self.card_window.geometry(f"500x450+{x + 530}+{y - 0}")
+            else:
+                self.card_window.geometry(f"500x450+{x + 580}+{y - 0}")
 
     def destroy_child(self, event):
         """Destroys the card window"""
@@ -143,7 +151,31 @@ class MainScreen(Tk):
             self.card_window = None
 
     def on_radio_select(self):
-        print(f"Selected: {self.fl_option.get()}")
+        self.radio_ar.config(text=f"{LANG[self.fl_option.get()]['ar_source']}")
+        self.radio_en.config(text=f"{LANG[self.fl_option.get()]['en_source']}")
+        self.radio_ar2.config(text=f"{LANG[self.fl_option.get()]['ar']}")
+        self.radio_en2.config(text=f"{LANG[self.fl_option.get()]['en']}")
+        self.radio_fr.config(text=f"{LANG[self.fl_option.get()]['fr']}")
+        self.radio_de.config(text=f"{LANG[self.fl_option.get()]['de']}")
+        self.radio_tr.config(text=f"{LANG[self.fl_option.get()]['tr']}")
+        self.fl_label.config(text=f"{LANG[self.fl_option.get()]['fl_select']}")
+        self.sl_label.config(text=f"{LANG[self.fl_option.get()]['sl_select']}")
+        self.sl_label.config(text=f"{LANG[self.fl_option.get()]['sl_select']}")
+        self.start_button.config(text=f"{LANG[self.fl_option.get()]['start']}")
+
+        screen_width = self.winfo_screenwidth()
+        screen_height = self.winfo_screenheight()
+        x = (screen_width - self.winfo_reqwidth()) // 2
+        y = (screen_height - self.winfo_reqheight()) // 2
+
+        if self.fl_option.get() == "ar_source":
+            self.geometry(f"520x200")
+        else:
+            self.geometry(f"570x200")
+
+        if self.card_window:
+            self.card_window.destroy()
+            self.destroy_child('')
 
     def update_card_info(self, lang, word, times):
         if lang == 0:
