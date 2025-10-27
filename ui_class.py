@@ -1,3 +1,9 @@
+##########################################
+######### Language Flash Card ##########
+###### Project by Mohamed Ibrahim ######
+# github: https://github.com/MoOps-dev #
+########################################
+
 from tkinter import *
 from card_class import Card
 from constants import BACKGROUND_COLOR, LANG

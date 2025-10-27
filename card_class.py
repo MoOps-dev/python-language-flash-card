@@ -1,9 +1,14 @@
+########################################
+######### Language Flash Card ##########
+###### Project by Mohamed Ibrahim ######
+# github: https://github.com/MoOps-dev #
+########################################
+
 import io
 import random
 import pandas as pd
 import pygame
 from gtts import gTTSError
-
 from constants import LANG
 
 

@@ -1,3 +1,9 @@
+########################################
+######### Language Flash Card ##########
+###### Project by Mohamed Ibrahim ######
+# github: https://github.com/MoOps-dev #
+########################################
+
 from ui_class import MainScreen
 
 # ---------------------------- UI SETUP ------------------------------- #
