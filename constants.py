@@ -22,7 +22,7 @@ LANG = {
     "en_source": {
         "ar" : "Arabic",
         "en" :  "English",
-        "de" :  "Deutsch",
+        "de" :  "German",
         "fr" :  "French",
         "tr" :  "Turkish",
         "tl" : "Time left",
